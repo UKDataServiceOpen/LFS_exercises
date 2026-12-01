@@ -167,18 +167,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">R</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./exercise_1_Stata.qmd" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stata</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./exercise_1_spss.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SPSS</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -194,12 +182,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./exercise_2.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">R</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./exercise_2_Stata.qmd" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stata</span></a>
   </div>
 </li>
       </ul>
@@ -219,17 +201,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">R</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./exercise_3_Stata.qmd" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stata</span></a>
-  </div>
-</li>
       </ul>
   </li>
     </ul>
     </div>
-    <nav id="TOC" role="doc-toc" class="toc-active">
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -239,16 +219,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#get-set-up" id="toc-get-set-up" class="nav-link" data-scroll-target="#get-set-up">Get set up</a></li>
   <li><a href="#lets-examine-the-dataset" id="toc-lets-examine-the-dataset" class="nav-link" data-scroll-target="#lets-examine-the-dataset">Let’s examine the dataset</a></li>
   <li><a href="#examine-weekly-earnings" id="toc-examine-weekly-earnings" class="nav-link" data-scroll-target="#examine-weekly-earnings">Examine weekly earnings</a></li>
-  <li><a href="#inferring-median-earnings-for-the-uk-population" id="toc-inferring-median-earnings-for-the-uk-population" class="nav-link" data-scroll-target="#inferring-median-earnings-for-the-uk-population">Inferring median earnings for the UK population</a></li>
   <li><a href="#ons-estimates-for-employees-gross-weekly-earnings" id="toc-ons-estimates-for-employees-gross-weekly-earnings" class="nav-link" data-scroll-target="#ons-estimates-for-employees-gross-weekly-earnings">ONS estimates for employees’ gross weekly earnings</a></li>
-  <li><a href="#what-next" id="toc-what-next" class="nav-link" data-scroll-target="#what-next">What next?</a></li>
+  <li><a href="#extra-activity-visualising-the-distribution-of-weekly-earnings" id="toc-extra-activity-visualising-the-distribution-of-weekly-earnings" class="nav-link" data-scroll-target="#extra-activity-visualising-the-distribution-of-weekly-earnings">Extra activity: visualising the distribution of weekly earnings</a></li>
   </ul></li>
   </ul>
 </nav>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./exercise_2.html"><strong>2. Weekly earnings</strong></a></li><li class="breadcrumb-item"><a href="./exercise_2.html">R</a></li></ol></nav></header>
@@ -332,259 +307,122 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
    -9.0    -9.0    -9.0    75.8    -9.0 23076.0 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a>skimr<span class="sc">::</span><span class="fu">skim</span>(dataex2<span class="sc">$</span>GRSSWK)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Data summary</caption>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Name</td>
-<td style="text-align: left;">dataex2$GRSSWK</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Number of rows</td>
-<td style="text-align: left;">63069</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Number of columns</td>
-<td style="text-align: left;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">_______________________</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Column type frequency:</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">numeric</td>
-<td style="text-align: left;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">________________________</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Group variables</td>
-<td style="text-align: left;">None</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Variable type: numeric</strong></p>
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 18%">
-<col style="width: 12%">
-<col style="width: 18%">
-<col style="width: 6%">
-<col style="width: 9%">
-<col style="width: 3%">
-<col style="width: 5%">
-<col style="width: 5%">
-<col style="width: 5%">
-<col style="width: 7%">
-<col style="width: 7%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">skim_variable</th>
-<th style="text-align: right;">n_missing</th>
-<th style="text-align: right;">complete_rate</th>
-<th style="text-align: right;">mean</th>
-<th style="text-align: right;">sd</th>
-<th style="text-align: right;">p0</th>
-<th style="text-align: right;">p25</th>
-<th style="text-align: right;">p50</th>
-<th style="text-align: right;">p75</th>
-<th style="text-align: right;">p100</th>
-<th style="text-align: left;">hist</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">data</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">75.8</td>
-<td style="text-align: right;">316.42</td>
-<td style="text-align: right;">-9</td>
-<td style="text-align: right;">-9</td>
-<td style="text-align: right;">-9</td>
-<td style="text-align: right;">-9</td>
-<td style="text-align: right;">23076</td>
-<td style="text-align: left;">▇▁▁▁▁</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <p>Non responses are coded using negative values, which affects analysis results. Let’s do it again, this time with respondents who provided a valid answer only:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a>s<span class="ot">&lt;-</span>dataex2<span class="sc">|&gt;</span><span class="fu">select</span>(GRSSWK)<span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a>  <span class="fu">filter</span>(GRSSWK<span class="sc">&gt;</span><span class="dv">0</span>)<span class="sc">|&gt;</span> </span>
-<span id="cb10-3"><a href="#cb10-3"></a>  skimr<span class="sc">::</span><span class="fu">skim</span>()</span>
-<span id="cb10-4"><a href="#cb10-4"></a></span>
-<span id="cb10-5"><a href="#cb10-5"></a><span class="co"># Alternative: summary(dataex2$GRSSWK[dataex2$GRSSWK&gt;0])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a>s<span class="ot">&lt;-</span><span class="fu">summary</span>(dataex2<span class="sc">$</span>GRSSWK[dataex2<span class="sc">$</span>GRSSWK<span class="sc">&gt;</span><span class="dv">0</span>])</span>
+<span id="cb9-2"><a href="#cb9-2"></a>s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    5.0   413.2   615.0   732.5   923.0 23076.0 </code></pre>
+</div>
 </div>
 <p>We get a first sense that the sample mean and median gross weekly earnings revolve around respectively £732 and £615 . Given that the mean is likely to be influenced by very large earnings, we will use the median for the rest of this exercise.</p>
-<p>Let’s now visualise the distribution of weekly earnings in the sample using a histogram. Earnings data tend to be skewed to the right (a small number of respondents have very large earnings) which reduces the visibility of lower earnings. We will therefore be leaving out the 1% highest earners for this exercise.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a><span class="do">### Finding the 99th percentile  of earnings  in the sample</span></span>
-<span id="cb11-2"><a href="#cb11-2"></a>q99s<span class="ot">&lt;-</span><span class="fu">quantile</span>(dataex2<span class="sc">$</span>GRSSWK[dataex2<span class="sc">$</span>GRSSWK<span class="sc">&gt;</span><span class="dv">0</span>],.<span class="dv">99</span>)</span>
-<span id="cb11-3"><a href="#cb11-3"></a></span>
-<span id="cb11-4"><a href="#cb11-4"></a>q99s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>    99% 
-2499.28 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a><span class="fu">hist</span>(dataex2<span class="sc">$</span>GRSSWK[dataex2<span class="sc">$</span>GRSSWK<span class="sc">&gt;</span><span class="dv">0</span> <span class="sc">&amp;</span> dataex2<span class="sc">$</span>GRSSWK<span class="sc">&lt;=</span>q99s],</span>
-<span id="cb13-2"><a href="#cb13-2"></a>     <span class="at">main=</span><span class="st">"Sample distribution of gross weekly earnings -- QLFS OD 2024"</span>,</span>
-<span id="cb13-3"><a href="#cb13-3"></a>     <span class="at">xlab=</span><span class="st">"Earnings (£) -- 1st-99th percentiles"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="exercise_2_files/figure-html/quantil-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="inferring-median-earnings-for-the-uk-population" class="level2">
-<h2 class="anchored" data-anchor-id="inferring-median-earnings-for-the-uk-population">Inferring median earnings for the UK population</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a><span class="do">### First, we need to declare the survey design</span></span>
-<span id="cb14-2"><a href="#cb14-2"></a><span class="do">### In this case, we only have the weights</span></span>
-<span id="cb14-3"><a href="#cb14-3"></a><span class="do">### For earnings-related estimation we need to use PIWT24</span></span>
-<span id="cb14-4"><a href="#cb14-4"></a><span class="do">### For other estimates - PWT24</span></span>
-<span id="cb14-5"><a href="#cb14-5"></a></span>
-<span id="cb14-6"><a href="#cb14-6"></a>dataex2.s<span class="ot">&lt;-</span>   dataex2<span class="sc">|&gt;</span> </span>
-<span id="cb14-7"><a href="#cb14-7"></a>         <span class="fu">as_survey_design</span>(<span class="at">weights=</span>PIWT24)</span>
-<span id="cb14-8"><a href="#cb14-8"></a></span>
-<span id="cb14-9"><a href="#cb14-9"></a><span class="do">### Inference to the UK population</span></span>
-<span id="cb14-10"><a href="#cb14-10"></a>qtl.g<span class="ot">&lt;-</span><span class="fu">svyquantile</span>(<span class="sc">~</span>GRSSWK,</span>
-<span id="cb14-11"><a href="#cb14-11"></a>                   dataex2.s,</span>
-<span id="cb14-12"><a href="#cb14-12"></a>                   .<span class="dv">99</span>,</span>
-<span id="cb14-13"><a href="#cb14-13"></a>                   <span class="at">ci=</span>T)</span>
-<span id="cb14-14"><a href="#cb14-14"></a></span>
-<span id="cb14-15"><a href="#cb14-15"></a>qtl.g </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>$GRSSWK
-     quantile ci.2.5 ci.97.5       se
-0.99     2115   1938    2308 94.37292
-
-attr(,"hasci")
-[1] TRUE
-attr(,"class")
-[1] "newsvyquantile"</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a>qtl.gn<span class="ot">&lt;-</span>qtl.g<span class="sc">$</span>GRSSWK[[<span class="dv">1</span>]]</span>
-<span id="cb16-2"><a href="#cb16-2"></a></span>
-<span id="cb16-3"><a href="#cb16-3"></a>qtl.gn</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2115</code></pre>
-</div>
-</div>
-<p>We now know that on average 99% of earners in the UK earn less than £2,115 per week. Let’s compare the weighted and unweighted distribution</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="fu">svyhist</span>(<span class="sc">~</span>GRSSWK,</span>
-<span id="cb18-2"><a href="#cb18-2"></a>        <span class="fu">subset</span>(dataex2.s,  GRSSWK<span class="sc">&gt;</span><span class="dv">0</span> <span class="sc">&amp;</span> GRSSWK<span class="sc">&lt;</span>qtl.gn),</span>
-<span id="cb18-3"><a href="#cb18-3"></a>        <span class="at">xlab=</span><span class="st">"Earnings (£) -- 1st-99th percentiles"</span>, <span class="co"># x axis label</span></span>
-<span id="cb18-4"><a href="#cb18-4"></a>        <span class="at">main=</span><span class="st">"Gross Weekly Earnings in the UK - Oct-Dec 2024"</span>, <span class="co"># Plot title</span></span>
-<span id="cb18-5"><a href="#cb18-5"></a>        <span class="at">freq=</span>F)  <span class="co"># Print probabilities rather than frequencies</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="exercise_2_files/figure-html/plot-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Question</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Answer</a></li></ul>
-<div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Plot the distribution of hourly earnings up to the 99th percentile in the UK between October and December 2024.</p>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a>dataex2.s<span class="ot">&lt;-</span><span class="fu">update</span>(dataex2.s, <span class="at">HOURPAY=</span><span class="fu">as.numeric</span>(HOURPAY))</span>
-<span id="cb19-2"><a href="#cb19-2"></a><span class="fu">quantile</span>(dataex2<span class="sc">$</span>HOURPAY[dataex2<span class="sc">$</span>HOURPAY<span class="sc">&gt;</span><span class="dv">0</span>],.<span class="dv">99</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   99% 
-68.825 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a>qtl.h<span class="ot">&lt;-</span><span class="fu">svyquantile</span>(<span class="sc">~</span>HOURPAY,dataex2.s,.<span class="dv">99</span>,<span class="at">ci=</span>T)</span>
-<span id="cb21-2"><a href="#cb21-2"></a>qtl.h</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>$HOURPAY
-     quantile ci.2.5 ci.97.5      se
-0.99    57.09  54.94   60.43 1.40029
-
-attr(,"hasci")
-[1] TRUE
-attr(,"class")
-[1] "newsvyquantile"</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1"></a>qtl.hn<span class="ot">&lt;-</span>qtl.h<span class="sc">$</span>HOURPAY[[<span class="dv">1</span>]]</span>
-<span id="cb23-2"><a href="#cb23-2"></a>qtl.hn</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 57.09</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1"></a><span class="fu">hist</span>(dataex2<span class="sc">$</span>HOURPAY[dataex2<span class="sc">$</span>HOURPAY<span class="sc">&gt;</span><span class="dv">0</span> <span class="sc">&amp;</span> dataex2<span class="sc">$</span>HOURPAY<span class="sc">&lt;</span><span class="fl">68.8</span>],     </span>
-<span id="cb25-2"><a href="#cb25-2"></a>     <span class="at">main=</span><span class="st">"Sample distribution of net hourly earnings -- QLFS OD 2024"</span>,</span>
-<span id="cb25-3"><a href="#cb25-3"></a>     <span class="at">xlab=</span><span class="st">"Earnings (£) -- 1st-99th percentiles"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="exercise_2_files/figure-html/hourly-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1"></a><span class="fu">svyhist</span>(<span class="sc">~</span>HOURPAY,<span class="fu">subset</span>(dataex2.s, HOURPAY<span class="sc">&gt;</span><span class="dv">0</span> <span class="sc">&amp;</span> HOURPAY<span class="sc">&lt;=</span>qtl.hn),</span>
-<span id="cb26-2"><a href="#cb26-2"></a>        <span class="at">xlab=</span><span class="st">"Earnings (£) -- 1st-99th percentiles"</span>,                                               </span>
-<span id="cb26-3"><a href="#cb26-3"></a>        <span class="at">main=</span><span class="st">"Net hourly earnings in the UK, October-December 2024"</span>, </span>
-<span id="cb26-4"><a href="#cb26-4"></a>        <span class="at">freq=</span>F</span>
-<span id="cb26-5"><a href="#cb26-5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="exercise_2_files/figure-html/hourly-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
 </section>
 <section id="ons-estimates-for-employees-gross-weekly-earnings" class="level2">
 <h2 class="anchored" data-anchor-id="ons-estimates-for-employees-gross-weekly-earnings">ONS estimates for employees’ gross weekly earnings</h2>
-<p>The code below recreates the ONS results showing the distribution of income for full-time employees overall and by gender. It does it in two stages:</p>
+<p>The code below recreates the ONS results showing the distribution of income for full-time employees overall and by gender.</p>
+<p>It does it in two stages:</p>
 <ol type="1">
-<li>First, we create a variable to flag the ONS’ definition of full-time employees. It may be a good idea to double check the definition used by the ONS <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/grossweeklyearningsoffulltimeemployeesearn04">in its publication.</a>. Looking at the notes under the Table EARN04, we learn that ONS figures are only computed for respondents’ main job, and also that <em>those earnings more than £100 per hour</em> are excluded.</li>
+<li>First, we create a variable to flag the ONS’ definition of full-time employees. We can check the it <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/grossweeklyearningsoffulltimeemployeesearn04">in its publication.</a>. Looking at the notes under the Table EARN04, we learn that ONS earnings figures are only computed for respondents’ main job, and also that <em>those earnings more than £100 per hour</em> are excluded.</li>
 </ol>
-<p>We need to remain mindful of definitions:</p>
+<p>A reminder of definitions:</p>
 <ul>
-<li><em>Employees</em> refers to people who whose jobs implies working under an employment contract for an employer;</li>
-<li><em>Employed</em> refers both to people who are employees and self employed ie who have a paid job.</li>
+<li><em>Employees</em> refer to people who whose jobs implies working under an employment contract for an employer;</li>
+<li><em>Employed</em> refer both to people who are employees and self employed ie who have a paid job.</li>
 <li><em>Full-time or part-time</em> refer to people’s self declared working-time status, irrespective of whether they are employed or self-employed. It is usually considered in the UK that part-time hours correspond to less than 30 hours per week.</li>
 </ul>
-<p>LFS data provides the INECAC05 variable, which records all nuances of economic activity (there are 35 of them!), including employment and self-employment. We will now examine compute the flagging variable and examine its distribution in the sample.</p>
+<p>The INECAC05 variable records all nuances of economic activity (there are 35 of them!), including employment and self-employment.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1"></a>dataex2<span class="ot">&lt;-</span>dataex2 <span class="sc">|&gt;</span> </span>
-<span id="cb27-2"><a href="#cb27-2"></a>             <span class="fu">mutate</span>(</span>
-<span id="cb27-3"><a href="#cb27-3"></a>                  <span class="at">ftEmp=</span><span class="fu">ifelse</span>(</span>
-<span id="cb27-4"><a href="#cb27-4"></a>                         (FTPT<span class="sc">==</span><span class="st">"[3] New Deal-FT"</span> <span class="sc">|</span> FTPT<span class="sc">==</span><span class="st">"[1] Full time"</span>) <span class="sc">&amp;</span> </span>
-<span id="cb27-5"><a href="#cb27-5"></a>                         HOURPAY<span class="sc">&lt;=</span><span class="dv">100</span> <span class="sc">&amp;</span></span>
-<span id="cb27-6"><a href="#cb27-6"></a>                         INECAC05<span class="sc">==</span><span class="st">"[1] Employee"</span>,</span>
-<span id="cb27-7"><a href="#cb27-7"></a>                         <span class="st">"Full-time employee"</span>, </span>
-<span id="cb27-8"><a href="#cb27-8"></a>                         <span class="st">"Anything else"</span></span>
-<span id="cb27-9"><a href="#cb27-9"></a>                               ),</span>
-<span id="cb27-10"><a href="#cb27-10"></a>                  <span class="at">ftEmp=</span><span class="fu">as.factor</span>(ftEmp)</span>
-<span id="cb27-11"><a href="#cb27-11"></a>                   )</span>
-<span id="cb27-12"><a href="#cb27-12"></a>                  </span>
-<span id="cb27-13"><a href="#cb27-13"></a><span class="fu">table</span>(dataex2<span class="sc">$</span>ftEmp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a><span class="fu">table</span>(dataex2<span class="sc">$</span>INECAC05<span class="sc">|&gt;</span>  <span class="fu">droplevels</span>()) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+                                                              [1] Employee 
+                                                                     26365 
+                                                         [2] Self-employed 
+                                                                      4387 
+                           [3] Government employment &amp; training programmes 
+                                                                        47 
+                                                  [4] Unpaid family worker 
+                                                                       100 
+                                                        [5] ILO unemployed 
+                                                                      1081 
+                               [6] Inactive, seeking, unavailable, student 
+                                                                        76 
+            [7] Inactive, seeking, unavailable, looking after family, home 
+                                                                        36 
+           [8] Inactive, seeking, unavailable, temporarily sick or injured 
+                                                                         8 
+            [9] Inactive, seeking, unavailable, long-term sick or disabled 
+                                                                        19 
+                         [10] Inactive, seeking, unavailable, other reason 
+                                                                        78 
+                      [11] Inactive, seeking, unavailable, no reason given 
+                                                                        14 
+[12] Inactive, not seeking, would like, waiting results of job application 
+                                                                        19 
+                           [13] Inactive, not seeking, would like, student 
+                                                                       197 
+        [14] Inactive, not seeking, would like, looking after family, home 
+                                                                       280 
+       [15] Inactive, not seeking, would like, temporarily sick or injured 
+                                                                        82 
+        [16] Inactive, not seeking, would like, long term sick or disabled 
+                                                                       575 
+        [17] Inactive, not seeking, would like, believes no jobs available 
+                                                                        20 
+           [18] Inactive, not seeking, would like, not yet started looking 
+                                                                        60 
+  [19] Inactive, not seeking, would like, does not need or want employment 
+                                                                        35 
+            [20] Inactive, not seeking, would like, retired from paid work 
+                                                                        85 
+                      [21] Inactive, not seeking, would like, other reason 
+                                                                       106 
+                   [22] Inactive, not seeking, would like, no reason given 
+                                                                         1 
+  [23] Inactive, not seeking, not like, waiting results of job application 
+                                                                        10 
+                             [24] Inactive, not seeking, not like, student 
+                                                                      1552 
+          [25] Inactive, not seeking, not like, looking after family, home 
+                                                                      1204 
+         [26] Inactive, not seeking, not like, temporarily sick or injured 
+                                                                        95 
+          [27] Inactive, not seeking, not like, long term sick or disabled 
+                                                                      2041 
+          [28] Inactive, not seeking, not like, believes no jobs available 
+                                                                        11 
+             [29] Inactive, not seeking, not like, not yet started looking 
+                                                                        49 
+    [30] Inactive, not seeking, not like, does not need or want employment 
+                                                                       339 
+              [31] Inactive, not seeking, not like, retired from paid work 
+                                                                     12227 
+                        [32] Inactive, not seeking, not like, other reason 
+                                                                       229 
+                     [33] Inactive, not seeking, not like, no reason given 
+                                                                       182 
+                                                             [34] Under 16 
+                                                                     11459 </code></pre>
+</div>
+</div>
+<p>For better clarity, we are going to now compute a variable flagging this definition and examine its distribution in the sample.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a>dataex2<span class="ot">&lt;-</span>dataex2 <span class="sc">|&gt;</span> </span>
+<span id="cb13-2"><a href="#cb13-2"></a>             <span class="fu">mutate</span>(</span>
+<span id="cb13-3"><a href="#cb13-3"></a>                  <span class="at">ftEmp=</span><span class="fu">ifelse</span>(</span>
+<span id="cb13-4"><a href="#cb13-4"></a>                         (FTPT<span class="sc">==</span><span class="st">"[3] New Deal-FT"</span> <span class="sc">|</span> </span>
+<span id="cb13-5"><a href="#cb13-5"></a>                          FTPT<span class="sc">==</span><span class="st">"[1] Full time"</span>) <span class="sc">&amp;</span> </span>
+<span id="cb13-6"><a href="#cb13-6"></a>                         HOURPAY<span class="sc">&lt;=</span><span class="dv">100</span> <span class="sc">&amp;</span></span>
+<span id="cb13-7"><a href="#cb13-7"></a>                         INECAC05<span class="sc">==</span><span class="st">"[1] Employee"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8"></a>                         <span class="st">"Full-time employee"</span>, </span>
+<span id="cb13-9"><a href="#cb13-9"></a>                         <span class="st">"Anything else"</span></span>
+<span id="cb13-10"><a href="#cb13-10"></a>                               ),</span>
+<span id="cb13-11"><a href="#cb13-11"></a>                  <span class="at">ftEmp=</span><span class="fu">as.factor</span>(ftEmp)</span>
+<span id="cb13-12"><a href="#cb13-12"></a>                   )</span>
+<span id="cb13-13"><a href="#cb13-13"></a>                  </span>
+<span id="cb13-14"><a href="#cb13-14"></a><span class="fu">table</span>(dataex2<span class="sc">$</span>ftEmp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      Anything else Full-time employee 
@@ -592,20 +430,20 @@ attr(,"class")
 </div>
 </div>
 <ol start="2" type="1">
-<li>We then create a version of the data that takes the income weights into account and compute the results:</li>
+<li>We then create a version of the data that takes the income weights into account and compute the results. Please note that this time me use <code>PIWT</code>, or the income weight, specially computed to estimate weights-based variables:</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a>dataex2.s<span class="ot">&lt;-</span>   dataex2<span class="sc">|&gt;</span> </span>
-<span id="cb29-2"><a href="#cb29-2"></a>         <span class="fu">as_survey_design</span>(<span class="at">weights=</span>PIWT24)</span>
-<span id="cb29-3"><a href="#cb29-3"></a></span>
-<span id="cb29-4"><a href="#cb29-4"></a></span>
-<span id="cb29-5"><a href="#cb29-5"></a>medinc<span class="ot">=</span>dataex2.s<span class="sc">|&gt;</span><span class="fu">group_by</span>(ftEmp)<span class="sc">|&gt;</span> </span>
-<span id="cb29-6"><a href="#cb29-6"></a>           <span class="fu">summarise</span>(<span class="at">test=</span></span>
-<span id="cb29-7"><a href="#cb29-7"></a>                     <span class="fu">survey_quantile</span>(GRSSWK,</span>
-<span id="cb29-8"><a href="#cb29-8"></a>                     <span class="at">quantiles=</span>.<span class="dv">5</span>,               </span>
-<span id="cb29-9"><a href="#cb29-9"></a>                     <span class="at">vartype=</span><span class="st">"ci"</span>))</span>
-<span id="cb29-10"><a href="#cb29-10"></a></span>
-<span id="cb29-11"><a href="#cb29-11"></a>medinc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a>dataex2.s<span class="ot">&lt;-</span>   dataex2<span class="sc">|&gt;</span> </span>
+<span id="cb15-2"><a href="#cb15-2"></a>         <span class="fu">as_survey_design</span>(<span class="at">weights=</span>PIWT24) </span>
+<span id="cb15-3"><a href="#cb15-3"></a></span>
+<span id="cb15-4"><a href="#cb15-4"></a></span>
+<span id="cb15-5"><a href="#cb15-5"></a>medinc<span class="ot">=</span>dataex2.s<span class="sc">|&gt;</span><span class="fu">group_by</span>(ftEmp)<span class="sc">|&gt;</span> </span>
+<span id="cb15-6"><a href="#cb15-6"></a>           <span class="fu">summarise</span>(<span class="at">test=</span></span>
+<span id="cb15-7"><a href="#cb15-7"></a>                     <span class="fu">survey_quantile</span>(GRSSWK,</span>
+<span id="cb15-8"><a href="#cb15-8"></a>                     <span class="at">quantiles=</span>.<span class="dv">5</span>,               </span>
+<span id="cb15-9"><a href="#cb15-9"></a>                     <span class="at">vartype=</span><span class="st">"ci"</span>))</span>
+<span id="cb15-10"><a href="#cb15-10"></a></span>
+<span id="cb15-11"><a href="#cb15-11"></a>medinc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   ftEmp              test_q50 test_q50_low test_q50_upp
@@ -614,29 +452,29 @@ attr(,"class")
 2 Full-time employee      692          692          712</code></pre>
 </div>
 </div>
-<p>The median weekly earnings of full-time employees in the UK in October-December 2024 ranged between £692 and £712. We need to keep in mind that by using the income weights, those with missing values on GRSSWK are automatically left out.</p>
+<p>The median weekly earnings of full-time employees in the UK in October-December 2024 ranged between £692 and £712. We need to keep in mind that by using the income weights, observations with missing values on GRSSWK are omitted.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Questions</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Answers</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Questions</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Answers</a></li></ul>
 <div class="tab-content">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <ol type="1">
 <li><p>What are the median weekly earnings for men and women in the UK?</p></li>
 <li><p>What are median hourly earnings in the highest decile for males and females in the UK? How does it compare with the lowest decile?</p></li>
 <li><p>Why are we using a different weight from exercise 1?</p></li>
 </ol>
 </div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <ol type="1">
 <li></li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1"></a>medinc.sex<span class="ot">&lt;-</span>dataex2.s<span class="sc">|&gt;</span><span class="fu">group_by</span>(ftEmp,SEX)<span class="sc">|&gt;</span></span>
-<span id="cb31-2"><a href="#cb31-2"></a>           <span class="fu">summarise</span>(<span class="at">Medwk=</span></span>
-<span id="cb31-3"><a href="#cb31-3"></a>                     <span class="fu">survey_quantile</span>(GRSSWK,</span>
-<span id="cb31-4"><a href="#cb31-4"></a>                     <span class="at">quantiles=</span>.<span class="dv">5</span>,               </span>
-<span id="cb31-5"><a href="#cb31-5"></a>                     <span class="at">vartype=</span><span class="st">"ci"</span>))</span>
-<span id="cb31-6"><a href="#cb31-6"></a></span>
-<span id="cb31-7"><a href="#cb31-7"></a>medinc.sex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>medinc.sex<span class="ot">&lt;-</span>dataex2.s<span class="sc">|&gt;</span><span class="fu">group_by</span>(ftEmp,SEX)<span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2"></a>           <span class="fu">summarise</span>(<span class="at">Medwk=</span></span>
+<span id="cb17-3"><a href="#cb17-3"></a>                     <span class="fu">survey_quantile</span>(GRSSWK,</span>
+<span id="cb17-4"><a href="#cb17-4"></a>                     <span class="at">quantiles=</span>.<span class="dv">5</span>,               </span>
+<span id="cb17-5"><a href="#cb17-5"></a>                     <span class="at">vartype=</span><span class="st">"ci"</span>))</span>
+<span id="cb17-6"><a href="#cb17-6"></a></span>
+<span id="cb17-7"><a href="#cb17-7"></a>medinc.sex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 5
 # Groups:   ftEmp [2]
@@ -653,14 +491,14 @@ attr(,"class")
 <li></li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1"></a>inc10.sex<span class="ot">&lt;-</span>dataex2.s<span class="sc">|&gt;</span><span class="fu">group_by</span>(ftEmp,SEX)<span class="sc">|&gt;</span></span>
-<span id="cb33-2"><a href="#cb33-2"></a>           <span class="fu">summarise</span>(<span class="at">NHrPay=</span></span>
-<span id="cb33-3"><a href="#cb33-3"></a>                     <span class="fu">survey_quantile</span>(HOURPAY,</span>
-<span id="cb33-4"><a href="#cb33-4"></a>                     <span class="at">quantiles=</span>.<span class="dv">1</span>,               </span>
-<span id="cb33-5"><a href="#cb33-5"></a>                     <span class="at">vartype=</span><span class="st">"ci"</span>))</span>
-<span id="cb33-6"><a href="#cb33-6"></a></span>
-<span id="cb33-7"><a href="#cb33-7"></a></span>
-<span id="cb33-8"><a href="#cb33-8"></a>inc10.sex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a>inc10.sex<span class="ot">&lt;-</span>dataex2.s<span class="sc">|&gt;</span><span class="fu">group_by</span>(ftEmp,SEX)<span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2"></a>           <span class="fu">summarise</span>(<span class="at">NHrPay=</span></span>
+<span id="cb19-3"><a href="#cb19-3"></a>                     <span class="fu">survey_quantile</span>(HOURPAY,</span>
+<span id="cb19-4"><a href="#cb19-4"></a>                     <span class="at">quantiles=</span>.<span class="dv">1</span>,               </span>
+<span id="cb19-5"><a href="#cb19-5"></a>                     <span class="at">vartype=</span><span class="st">"ci"</span>))</span>
+<span id="cb19-6"><a href="#cb19-6"></a></span>
+<span id="cb19-7"><a href="#cb19-7"></a></span>
+<span id="cb19-8"><a href="#cb19-8"></a>inc10.sex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 5
 # Groups:   ftEmp [2]
@@ -671,28 +509,157 @@ attr(,"class")
 3 Full-time employee [1] Male        10.9           10.7           11.2 
 4 Full-time employee [2] Female      10.9           10.7           11.2 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1"></a>inc90.sex<span class="ot">&lt;-</span>dataex2.s<span class="sc">|&gt;</span><span class="fu">group_by</span>(ftEmp,SEX)<span class="sc">|&gt;</span></span>
-<span id="cb35-2"><a href="#cb35-2"></a>           <span class="fu">summarise</span>(<span class="at">NHrPay=</span></span>
-<span id="cb35-3"><a href="#cb35-3"></a>                     <span class="fu">survey_quantile</span>(HOURPAY,</span>
-<span id="cb35-4"><a href="#cb35-4"></a>                     <span class="at">quantiles=</span>.<span class="dv">9</span>,               </span>
-<span id="cb35-5"><a href="#cb35-5"></a>                     <span class="at">vartype=</span><span class="st">"ci"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a>inc90.sex<span class="ot">&lt;-</span>dataex2.s<span class="sc">|&gt;</span><span class="fu">group_by</span>(ftEmp,SEX)<span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2"></a>           <span class="fu">summarise</span>(<span class="at">NHrPay=</span></span>
+<span id="cb21-3"><a href="#cb21-3"></a>                     <span class="fu">survey_quantile</span>(HOURPAY,</span>
+<span id="cb21-4"><a href="#cb21-4"></a>                     <span class="at">quantiles=</span>.<span class="dv">9</span>,               </span>
+<span id="cb21-5"><a href="#cb21-5"></a>                     <span class="at">vartype=</span><span class="st">"ci"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The net hourly rate of pay for men and women in the highest decile in the UK ranged respectively between £37.9 - £40.5 and £30.2 - £32.4. In the lowest decide, hourly rates of pay were identical.</p>
+<p>The net hourly rate of pay for men and women in the highest decile in the UK ranged respectively between £37.9 - £40.5 and £30.2 - £32.4. In the lowest decile, hourly rates of pay were identical.</p>
 <ol start="3" type="1">
 <li>Because earnings are computed for a specific subpopulation: those in employment with valid earnings data.</li>
 </ol>
 </div>
 </div>
 </div>
+<p>if you can examine earnings for temporary workers or another group of interest. Examine the full dataset and explore as you choose.</p>
 </section>
-<section id="what-next" class="level2">
-<h2 class="anchored" data-anchor-id="what-next">What next?</h2>
-<ul>
-<li><p>See if you can examine earnings for temporary workers or another group of interest. Examine the full dataset and explore as you choose.</p></li>
-<li><p>Move to the next exercise, which uses one of the LFS longitudinal datasets.</p></li>
-</ul>
+<section id="extra-activity-visualising-the-distribution-of-weekly-earnings" class="level2">
+<h2 class="anchored" data-anchor-id="extra-activity-visualising-the-distribution-of-weekly-earnings">Extra activity: visualising the distribution of weekly earnings</h2>
+<p>Let’s inspect the distribution of weekly earnings in the sample using a histogram. Earnings data tend to be skewed to the right (a small number of respondents have very large earnings) which reduces the visibility of lower earnings. We will therefore be leaving out the 1% highest earners for this exercise.</p>
+<section id="in-the-sample" class="level4">
+<h4 class="anchored" data-anchor-id="in-the-sample">… In the sample</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a><span class="do">### Finding the 99th percentile  of earnings  in the sample</span></span>
+<span id="cb22-2"><a href="#cb22-2"></a>q99s<span class="ot">&lt;-</span><span class="fu">quantile</span>(dataex2<span class="sc">$</span>GRSSWK[dataex2<span class="sc">$</span>GRSSWK<span class="sc">&gt;</span><span class="dv">0</span>],.<span class="dv">99</span>)</span>
+<span id="cb22-3"><a href="#cb22-3"></a></span>
+<span id="cb22-4"><a href="#cb22-4"></a>q99s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    99% 
+2499.28 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1"></a><span class="fu">hist</span>(dataex2<span class="sc">$</span>GRSSWK[dataex2<span class="sc">$</span>GRSSWK<span class="sc">&gt;</span><span class="dv">0</span> <span class="sc">&amp;</span> dataex2<span class="sc">$</span>GRSSWK<span class="sc">&lt;=</span>q99s],</span>
+<span id="cb24-2"><a href="#cb24-2"></a>     <span class="at">main=</span><span class="st">"Sample distribution of gross weekly earnings -- QLFS OD 2024"</span>,</span>
+<span id="cb24-3"><a href="#cb24-3"></a>     <span class="at">xlab=</span><span class="st">"Earnings (£) -- 1st-99th percentiles"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise_2_files/figure-html/quantil-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="and-the-uk-population" class="level4">
+<h4 class="anchored" data-anchor-id="and-the-uk-population">… And the UK population</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1"></a><span class="do">### First, we need to declare the survey design</span></span>
+<span id="cb25-2"><a href="#cb25-2"></a><span class="do">### In this case, we only have the weights</span></span>
+<span id="cb25-3"><a href="#cb25-3"></a><span class="do">### For earnings-related estimation we need to use PIWT24</span></span>
+<span id="cb25-4"><a href="#cb25-4"></a><span class="do">### For other estimates - PWT24</span></span>
+<span id="cb25-5"><a href="#cb25-5"></a></span>
+<span id="cb25-6"><a href="#cb25-6"></a>dataex2.s<span class="ot">&lt;-</span>   dataex2<span class="sc">|&gt;</span> </span>
+<span id="cb25-7"><a href="#cb25-7"></a>         <span class="fu">as_survey_design</span>(<span class="at">weights=</span>PIWT24)</span>
+<span id="cb25-8"><a href="#cb25-8"></a></span>
+<span id="cb25-9"><a href="#cb25-9"></a><span class="do">### Inference to the UK population</span></span>
+<span id="cb25-10"><a href="#cb25-10"></a>qtl.g<span class="ot">&lt;-</span><span class="fu">svyquantile</span>(<span class="sc">~</span>GRSSWK,</span>
+<span id="cb25-11"><a href="#cb25-11"></a>                   dataex2.s,</span>
+<span id="cb25-12"><a href="#cb25-12"></a>                   .<span class="dv">99</span>,</span>
+<span id="cb25-13"><a href="#cb25-13"></a>                   <span class="at">ci=</span>T)</span>
+<span id="cb25-14"><a href="#cb25-14"></a></span>
+<span id="cb25-15"><a href="#cb25-15"></a>qtl.g </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$GRSSWK
+     quantile ci.2.5 ci.97.5       se
+0.99     2115   1938    2308 94.37292
+
+attr(,"hasci")
+[1] TRUE
+attr(,"class")
+[1] "newsvyquantile"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1"></a>qtl.gn<span class="ot">&lt;-</span>qtl.g<span class="sc">$</span>GRSSWK[[<span class="dv">1</span>]]</span>
+<span id="cb27-2"><a href="#cb27-2"></a></span>
+<span id="cb27-3"><a href="#cb27-3"></a>qtl.gn</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2115</code></pre>
+</div>
+</div>
+<p>We now know that on average 99% of earners in the UK earn less than £2,115 per week. Let’s compare the weighted and unweighted distribution</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a><span class="fu">svyhist</span>(<span class="sc">~</span>GRSSWK,</span>
+<span id="cb29-2"><a href="#cb29-2"></a>        <span class="fu">subset</span>(dataex2.s,  GRSSWK<span class="sc">&gt;</span><span class="dv">0</span> <span class="sc">&amp;</span> GRSSWK<span class="sc">&lt;</span>qtl.gn),</span>
+<span id="cb29-3"><a href="#cb29-3"></a>        <span class="at">xlab=</span><span class="st">"Earnings (£) -- 1st-99th percentiles"</span>, <span class="co"># x axis label</span></span>
+<span id="cb29-4"><a href="#cb29-4"></a>        <span class="at">main=</span><span class="st">"Gross Weekly Earnings in the UK - Oct-Dec 2024"</span>, <span class="co"># Plot title</span></span>
+<span id="cb29-5"><a href="#cb29-5"></a>        <span class="at">freq=</span>F)  <span class="co"># Print probabilities rather than frequencies</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise_2_files/figure-html/plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Question</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Answer</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<p>Plot the distribution of hourly earnings up to the 99th percentile in the UK between October and December 2024.</p>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1"></a>dataex2.s<span class="ot">&lt;-</span><span class="fu">update</span>(dataex2.s, <span class="at">HOURPAY=</span><span class="fu">as.numeric</span>(HOURPAY))</span>
+<span id="cb30-2"><a href="#cb30-2"></a><span class="fu">quantile</span>(dataex2<span class="sc">$</span>HOURPAY[dataex2<span class="sc">$</span>HOURPAY<span class="sc">&gt;</span><span class="dv">0</span>],.<span class="dv">99</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   99% 
+68.825 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1"></a>qtl.h<span class="ot">&lt;-</span><span class="fu">svyquantile</span>(<span class="sc">~</span>HOURPAY,dataex2.s,.<span class="dv">99</span>,<span class="at">ci=</span>T)</span>
+<span id="cb32-2"><a href="#cb32-2"></a>qtl.h</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$HOURPAY
+     quantile ci.2.5 ci.97.5      se
+0.99    57.09  54.94   60.43 1.40029
+
+attr(,"hasci")
+[1] TRUE
+attr(,"class")
+[1] "newsvyquantile"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1"></a>qtl.hn<span class="ot">&lt;-</span>qtl.h<span class="sc">$</span>HOURPAY[[<span class="dv">1</span>]]</span>
+<span id="cb34-2"><a href="#cb34-2"></a>qtl.hn</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 57.09</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1"></a><span class="fu">hist</span>(dataex2<span class="sc">$</span>HOURPAY[dataex2<span class="sc">$</span>HOURPAY<span class="sc">&gt;</span><span class="dv">0</span> <span class="sc">&amp;</span> dataex2<span class="sc">$</span>HOURPAY<span class="sc">&lt;</span><span class="fl">68.8</span>],     </span>
+<span id="cb36-2"><a href="#cb36-2"></a>     <span class="at">main=</span><span class="st">"Sample distribution of net hourly earnings -- QLFS OD 2024"</span>,</span>
+<span id="cb36-3"><a href="#cb36-3"></a>     <span class="at">xlab=</span><span class="st">"Earnings (£) -- 1st-99th percentiles"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise_2_files/figure-html/hourly-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1"></a><span class="fu">svyhist</span>(<span class="sc">~</span>HOURPAY,<span class="fu">subset</span>(dataex2.s, HOURPAY<span class="sc">&gt;</span><span class="dv">0</span> <span class="sc">&amp;</span> HOURPAY<span class="sc">&lt;=</span>qtl.hn),</span>
+<span id="cb37-2"><a href="#cb37-2"></a>        <span class="at">xlab=</span><span class="st">"Earnings (£) -- 1st-99th percentiles"</span>,                                               </span>
+<span id="cb37-3"><a href="#cb37-3"></a>        <span class="at">main=</span><span class="st">"Net hourly earnings in the UK, October-December 2024"</span>, </span>
+<span id="cb37-4"><a href="#cb37-4"></a>        <span class="at">freq=</span>F</span>
+<span id="cb37-5"><a href="#cb37-5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise_2_files/figure-html/hourly-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
+</section>
 </section>
 </section>
 

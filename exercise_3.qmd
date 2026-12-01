@@ -1,13 +1,13 @@
 # Exercise 3: Labour Market Flows
 
 
-This exercise presents  different methods for examining labour market flows - ie the transitions between one kind of involvement in paid work (for example, full-time employed) to another one (for example, economically inactive) using longitudinal data from the Labour Force Survey - in this case the 2 Quarter LFS. 
+This exercise presents  different methods for examining labour market flows - ie the transitions between one kind of involvement in paid work (for example, full-time employment) to another one (for example, economic inactivity) using longitudinal data from the Labour Force Survey - in this case the 2 Quarter LFS. 
 
-Some of the estimates used in this exercise  relate to figures published by ONS on the 'Labour market flows NSA' sheet in [Table X02.](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourforcesurveyflowsestimatesx02) NSA stands for 'non seasonally adjusted', as we will be  examining flows that took place between two quarters (as opposed to seasonally adjusted yearly averages).  
+<!-- Some of the estimates used in this exercise  relate to figures published by ONS on the 'Labour market flows NSA' sheet in [Table X02.](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourforcesurveyflowsestimatesx02) NSA stands for 'non seasonally adjusted', as we will be  examining flows that took place between two quarters (as opposed to seasonally adjusted yearly averages).   -->
 
 Learning outcomes:
 
-- Becoming familiar with Two Quarter Longitudinal Labour Force Survey data
+- Becoming familiar with 2 Quarter Longitudinal Labour Force Survey data
 - Being able to use longitudinal weights
 - Being able to compute proportions with their confidence intervals
 - Being able to estimate labour market flows using different methods
@@ -42,12 +42,12 @@ lfs2q_js24 <- read_dta(
 # Convert categorical variables into factors for easier handling
 
 dataex3 <- lfs2q_js24|> 
-             select(LGWT24, AGE2, AGES2, EMPLEN1,EMPLEN2, FLOW, 
+             select(LGWT24, AGE1, AGES1, EMPLEN1,EMPLEN2, FLOW, 
                     SEX, ILODEFR1, ILODEFR2,INCAC051, INCAC052 
                     ) |> 
                mutate( 
                     across(
-                           c(AGES2:INCAC052),
+                           c(AGES1:INCAC052),
                            \(x) as_factor(x)
                            )
                       ) 
@@ -59,7 +59,8 @@ dataex3 <- lfs2q_js24|>
 ```{r exvar}
 colnames(dataex3)
 
-dataex3|> select(FLOW, EMPLEN1) |> summary()
+dataex3|> select(FLOW, EMPLEN1, EMPLEN2) |> 
+          summary()
 
 
 ```
@@ -84,13 +85,13 @@ dataex3|> select(FLOW, EMPLEN1) |> summary()
 
 ## Method 1: Using the FLOW variable 
 
-In order to match the definition used by the ONS for their published  estimates, we will use the exi]sting  FLOW variable but only consider respondents aged 16-64. We will then weight the data with the longitudinal weight `LGWT24`. In addition to  adjusting for non-response and sampling error, longitudinal weights also correct for respondents who drop out from the survey between waves:
+In order to match the definition used by the ONS for their published  estimates, we will use the exi]sting  FLOW variable but only consider respondents aged 16-64. We will then compute estimates with the longitudinal weight `LGWT24`. In addition to  adjusting for non-response and sampling error, longitudinal weights also correct for respondents who drop out from the survey between waves:
 
-- We begin by  creating a variable flagging the subpopulation of interest, here those aged 16-64.
+- We begin by  creating a variable flagging the subpopulation of interest, here those aged 16-64 at Q2.
 
 ```{r wrkage}
 dataex3<- dataex3 |> mutate(
-                     wrkage=ifelse(AGE2>=16 & AGE2<=64,"16-64","Other"),
+                     wrkage=ifelse(AGE1>=16 & AGE1<=64,"16-64","Other"),
                      wrkage=as.factor(wrkage)
                       )
 ```
@@ -160,17 +161,17 @@ The second line of the table above  tells us that there were between `{r} pretty
 
 ::: 
 
-## Method 2: Cross-tabulation  
+##  Method 2: cross-tabulation of employment situation at W1 and W2
 
-This time we will be looking at transitions between employment broadly defined  and self-employment from wave 1 to wave 2.  
-In order to do this, we will create a simplified economic activity variable recording employees (including those on training schemes as well as unpaid family workers) the unemployed, and the economically  inactive at waves  1 and 2.
+
+This time we will be looking at transitions between employment broadly defined  and self-employment between Wave 1 and Wave 2.   In order to do this, we will create a simplified economic activity variable made of employees (including those on training schemes as well as unpaid family workers), the unemployed, and the economically  inactive.
 
 ```{r econac}
 dataex3 <- dataex3 |> 
             mutate(
             eco1=case_when(
                      INCAC051=="Employee" | 
-                      INCAC051=="Government emp & training programmes" | 
+                     INCAC051=="Government emp & training programmes" | 
                      INCAC051=="Unpaid family worker" ~ "Employee+",
                      INCAC051=="Self-employed" ~ "Self-employed",
                      INCAC051=="ILO unemployed" ~ "Unemployed",
@@ -189,19 +190,28 @@ dataex3 <- dataex3 |>
 
 ```
 
-Let's now get the results by using a cross-tabulation of economic activity at time 1 and time 2. We will rely again on `wrkage` to limit the analysis to the 16-64. 
+Let's now get the results by creating a cross-tabulation (aka contingency table) of economic activity at Wave 1 and Wave 2. We will rely again on `wrkage` to limit the analysis to the 16-64. 
 
 
 ```{r result3}
+
+### Declaring the survey design 
 dataex3.s<- dataex3|> 
             as_survey_design(weights=LGWT24)
 
 r<-dataex3.s |>
           filter(wrkage=="16-64") |>
           group_by(eco1,eco2) |>
-         summarise(round(100*survey_prop(vartype="ci"),1))
+          summarise(
+              round(100*
+                     survey_prop(vartype="ci"),
+                     1)
+                     )
 
-round(100*prop.table((svytable(~eco1+eco2,dataex3.s|>
+### Alternative, without confidence intervals
+
+round(100*prop.table((svytable(~eco1+eco2,
+                                dataex3.s|>
                                 filter(wrkage=="16-64")
                                 )
                                 ),
@@ -229,7 +239,7 @@ What were the proportion of people transitioning between:
 :::  
 
 
-## Method 3: Employment situation at W1 and W2
+## Extra activity: counting people who found a new job 
 
 Here we examine the  situation of respondents at the first and second quarters and create a variable identifying a transition of interest - whether a new job was started between Quarter 1 and Quarter 2.
 
@@ -238,7 +248,7 @@ dataex3 <-
 dataex3 |> mutate(NewJob=
                   ifelse(ILODEFR2=="In employment" & 
                          EMPLEN2=="Less than 3 months" 
-                         & AGE2>15 & AGE2<65,
+                         & AGE1>15 & AGE1<65,
                          "New job at Q2", 
                          "Anything else"),
                   NewJob=as.factor(NewJob)

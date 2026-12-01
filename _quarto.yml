@@ -30,8 +30,8 @@ website:
         contents:
         - href: exercise_1.qmd
           text: R
-     #   - href: exercise_1_Stata.qmd
-     #     text: Stata
+#        - href: exercise_1_Stata.qmd
+ #         text: Stata
      #   - href: exercise_1_spss.qmd
      #     text: SPSS
 

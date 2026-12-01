@@ -219,8 +219,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#get-set-up" id="toc-get-set-up" class="nav-link" data-scroll-target="#get-set-up">Get set up</a></li>
   <li><a href="#lets-examine-the-data" id="toc-lets-examine-the-data" class="nav-link" data-scroll-target="#lets-examine-the-data">Let’s examine the data</a></li>
   <li><a href="#method-1-using-the-flow-variable" id="toc-method-1-using-the-flow-variable" class="nav-link" data-scroll-target="#method-1-using-the-flow-variable">Method 1: Using the FLOW variable</a></li>
-  <li><a href="#method-2-cross-tabulation" id="toc-method-2-cross-tabulation" class="nav-link" data-scroll-target="#method-2-cross-tabulation">Method 2: Cross-tabulation</a></li>
-  <li><a href="#method-3-employment-situation-at-w1-and-w2" id="toc-method-3-employment-situation-at-w1-and-w2" class="nav-link" data-scroll-target="#method-3-employment-situation-at-w1-and-w2">Method 3: Employment situation at W1 and W2</a></li>
+  <li><a href="#method-2-cross-tabulation-of-employment-situation-at-w1-and-w2" id="toc-method-2-cross-tabulation-of-employment-situation-at-w1-and-w2" class="nav-link" data-scroll-target="#method-2-cross-tabulation-of-employment-situation-at-w1-and-w2">Method 2: cross-tabulation of employment situation at W1 and W2</a></li>
+  <li><a href="#extra-activity-counting-people-who-found-a-new-job" id="toc-extra-activity-counting-people-who-found-a-new-job" class="nav-link" data-scroll-target="#extra-activity-counting-people-who-found-a-new-job">Extra activity: counting people who found a new job</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -233,11 +233,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="exercise-3-labour-market-flows" class="level1">
 <h1>Exercise 3: Labour Market Flows</h1>
-<p>This exercise presents different methods for examining labour market flows - ie the transitions between one kind of involvement in paid work (for example, full-time employed) to another one (for example, economically inactive) using longitudinal data from the Labour Force Survey - in this case the 2 Quarter LFS.</p>
-<p>Some of the estimates used in this exercise relate to figures published by ONS on the ‘Labour market flows NSA’ sheet in <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourforcesurveyflowsestimatesx02">Table X02.</a> NSA stands for ‘non seasonally adjusted’, as we will be examining flows that took place between two quarters (as opposed to seasonally adjusted yearly averages).</p>
+<p>This exercise presents different methods for examining labour market flows - ie the transitions between one kind of involvement in paid work (for example, full-time employment) to another one (for example, economic inactivity) using longitudinal data from the Labour Force Survey - in this case the 2 Quarter LFS.</p>
+<!-- Some of the estimates used in this exercise  relate to figures published by ONS on the 'Labour market flows NSA' sheet in [Table X02.](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourforcesurveyflowsestimatesx02) NSA stands for 'non seasonally adjusted', as we will be  examining flows that took place between two quarters (as opposed to seasonally adjusted yearly averages).   -->
 <p>Learning outcomes:</p>
 <ul>
-<li>Becoming familiar with Two Quarter Longitudinal Labour Force Survey data</li>
+<li>Becoming familiar with 2 Quarter Longitudinal Labour Force Survey data</li>
 <li>Being able to use longitudinal weights</li>
 <li>Being able to compute proportions with their confidence intervals</li>
 <li>Being able to estimate labour market flows using different methods</li>
@@ -267,12 +267,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-8"><a href="#cb2-8"></a><span class="co"># Convert categorical variables into factors for easier handling</span></span>
 <span id="cb2-9"><a href="#cb2-9"></a></span>
 <span id="cb2-10"><a href="#cb2-10"></a>dataex3 <span class="ot">&lt;-</span> lfs2q_js24<span class="sc">|&gt;</span> </span>
-<span id="cb2-11"><a href="#cb2-11"></a>             <span class="fu">select</span>(LGWT24, AGE2, AGES2, EMPLEN1,EMPLEN2, FLOW, </span>
+<span id="cb2-11"><a href="#cb2-11"></a>             <span class="fu">select</span>(LGWT24, AGE1, AGES1, EMPLEN1,EMPLEN2, FLOW, </span>
 <span id="cb2-12"><a href="#cb2-12"></a>                    SEX, ILODEFR1, ILODEFR2,INCAC051, INCAC052 </span>
 <span id="cb2-13"><a href="#cb2-13"></a>                    ) <span class="sc">|&gt;</span> </span>
 <span id="cb2-14"><a href="#cb2-14"></a>               <span class="fu">mutate</span>( </span>
 <span id="cb2-15"><a href="#cb2-15"></a>                    <span class="fu">across</span>(</span>
-<span id="cb2-16"><a href="#cb2-16"></a>                           <span class="fu">c</span>(AGES2<span class="sc">:</span>INCAC052),</span>
+<span id="cb2-16"><a href="#cb2-16"></a>                           <span class="fu">c</span>(AGES1<span class="sc">:</span>INCAC052),</span>
 <span id="cb2-17"><a href="#cb2-17"></a>                           \(x) <span class="fu">as_factor</span>(x)</span>
 <span id="cb2-18"><a href="#cb2-18"></a>                           )</span>
 <span id="cb2-19"><a href="#cb2-19"></a>                      ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -283,10 +283,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="fu">colnames</span>(dataex3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "LGWT24"   "AGE2"     "AGES2"    "EMPLEN1"  "EMPLEN2"  "FLOW"    
+<pre><code> [1] "LGWT24"   "AGE1"     "AGES1"    "EMPLEN1"  "EMPLEN2"  "FLOW"    
  [7] "SEX"      "ILODEFR1" "ILODEFR2" "INCAC051" "INCAC052"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>dataex3<span class="sc">|&gt;</span> <span class="fu">select</span>(FLOW, EMPLEN1) <span class="sc">|&gt;</span> <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>dataex3<span class="sc">|&gt;</span> <span class="fu">select</span>(FLOW, EMPLEN1, EMPLEN2) <span class="sc">|&gt;</span> </span>
+<span id="cb5-2"><a href="#cb5-2"></a>          <span class="fu">summary</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                                                  FLOW      
  In employment at first quarter; in employment at final quarter (EE):11344  
@@ -296,14 +297,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  Aged 15 at both quarters                                           :  220  
  Unemployed at first quarter; unemployed at final quarter (UU)      :  181  
  (Other)                                                            :  589  
-                      EMPLEN1    
- Does not apply           :5947  
- 2 years but less than 5  :2511  
- 10 years but less than 20:2284  
- 5 years but less than 10 :2207  
- 20 years or more         :2005  
- 1 year but less than 2   :1176  
- (Other)                  :1499  </code></pre>
+                      EMPLEN1                          EMPLEN2    
+ Does not apply           :5947   Does not apply           :5899  
+ 2 years but less than 5  :2511   2 years but less than 5  :2532  
+ 10 years but less than 20:2284   5 years but less than 10 :2322  
+ 5 years but less than 10 :2207   10 years but less than 20:2221  
+ 20 years or more         :2005   20 years or more         :1950  
+ 1 year but less than 2   :1176   1 year but less than 2   :1214  
+ (Other)                  :1499   (Other)                  :1491  </code></pre>
 </div>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
@@ -326,13 +327,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="method-1-using-the-flow-variable" class="level2">
 <h2 class="anchored" data-anchor-id="method-1-using-the-flow-variable">Method 1: Using the FLOW variable</h2>
-<p>In order to match the definition used by the ONS for their published estimates, we will use the exi]sting FLOW variable but only consider respondents aged 16-64. We will then weight the data with the longitudinal weight <code>LGWT24</code>. In addition to adjusting for non-response and sampling error, longitudinal weights also correct for respondents who drop out from the survey between waves:</p>
+<p>In order to match the definition used by the ONS for their published estimates, we will use the exi]sting FLOW variable but only consider respondents aged 16-64. We will then compute estimates with the longitudinal weight <code>LGWT24</code>. In addition to adjusting for non-response and sampling error, longitudinal weights also correct for respondents who drop out from the survey between waves:</p>
 <ul>
-<li>We begin by creating a variable flagging the subpopulation of interest, here those aged 16-64.</li>
+<li>We begin by creating a variable flagging the subpopulation of interest, here those aged 16-64 at Q2.</li>
 </ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a>dataex3<span class="ot">&lt;-</span> dataex3 <span class="sc">|&gt;</span> <span class="fu">mutate</span>(</span>
-<span id="cb7-2"><a href="#cb7-2"></a>                     <span class="at">wrkage=</span><span class="fu">ifelse</span>(AGE2<span class="sc">&gt;=</span><span class="dv">16</span> <span class="sc">&amp;</span> AGE2<span class="sc">&lt;=</span><span class="dv">64</span>,<span class="st">"16-64"</span>,<span class="st">"Other"</span>),</span>
+<span id="cb7-2"><a href="#cb7-2"></a>                     <span class="at">wrkage=</span><span class="fu">ifelse</span>(AGE1<span class="sc">&gt;=</span><span class="dv">16</span> <span class="sc">&amp;</span> AGE1<span class="sc">&lt;=</span><span class="dv">64</span>,<span class="st">"16-64"</span>,<span class="st">"Other"</span>),</span>
 <span id="cb7-3"><a href="#cb7-3"></a>                     <span class="at">wrkage=</span><span class="fu">as.factor</span>(wrkage)</span>
 <span id="cb7-4"><a href="#cb7-4"></a>                      )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -353,16 +354,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-13"><a href="#cb8-13"></a>            <span class="at">Freq=</span>t))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                                                     Pct  Freq
-Entrant to working-age between first and final quarter               0.5    79
-In employment at first quarter; in employment at final quarter (EE) 73.0 10712
+In employment at first quarter; in employment at final quarter (EE) 73.1 10767
 In employment at first quarter; unemployed at final quarter (EU)     0.4    61
-In employment at first quarter; inactive at final quarter (EN)       1.4   205
+In employment at first quarter; inactive at final quarter (EN)       1.4   206
 Unemployed at first quarter; in employment at final quarter (UE)     0.9   128
 Unemployed at first quarter; unemployed at final quarter (UU)        1.2   177
-Unemployed at first quarter; inactive at final quarter (UN)          0.6    88
+Unemployed at first quarter; inactive at final quarter (UN)          0.6    89
 Inactive at first quarter; in employment at final quarter (NE)       1.4   204
 Inactive at first quarter; unemployed at final quarter (NU)          0.7   101
-Inactive at first quarter; inactive at final quarter (NN)           19.9  2920</code></pre>
+Inactive at first quarter; inactive at final quarter (NN)           20.3  2988</code></pre>
 </div>
 </div>
 <ul>
@@ -380,32 +380,30 @@ Inactive at first quarter; inactive at final quarter (NN)           19.9  2920</
 <span id="cb10-9"><a href="#cb10-9"></a></span>
 <span id="cb10-10"><a href="#cb10-10"></a><span class="fu">print</span>(ts,<span class="at">width=</span><span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 10 × 4
-# Groups:   FLOW [10]
-   FLOW                                                                       n
-   &lt;fct&gt;                                                                  &lt;dbl&gt;
- 1 Entrant to working-age between first and final quarter                234903
- 2 In employment at first quarter; in employment at final quarter (EE) 31274220
- 3 In employment at first quarter; unemployed at final quarter (EU)      302127
- 4 In employment at first quarter; inactive at final quarter (EN)        695306
- 5 Unemployed at first quarter; in employment at final quarter (UE)      479910
- 6 Unemployed at first quarter; unemployed at final quarter (UU)         730805
- 7 Unemployed at first quarter; inactive at final quarter (UN)           315412
- 8 Inactive at first quarter; in employment at final quarter (NE)        662687
- 9 Inactive at first quarter; unemployed at final quarter (NU)           465278
-10 Inactive at first quarter; inactive at final quarter (NN)            7849338
-       n_low     n_upp
-       &lt;dbl&gt;     &lt;dbl&gt;
- 1   178244.   291562.
- 2 30747544. 31800896.
- 3   220427.   383827.
- 4   588433.   802179.
- 5   372070.   587750.
- 6   612678.   848932.
- 7   241565.   389259.
- 8   560181.   765193.
- 9   368442.   562114.
-10  7522118.  8176558.</code></pre>
+<pre><code># A tibble: 9 × 4
+# Groups:   FLOW [9]
+  FLOW                                                                       n
+  &lt;fct&gt;                                                                  &lt;dbl&gt;
+1 In employment at first quarter; in employment at final quarter (EE) 31349769
+2 In employment at first quarter; unemployed at final quarter (EU)      302127
+3 In employment at first quarter; inactive at final quarter (EN)        696304
+4 Unemployed at first quarter; in employment at final quarter (UE)      479910
+5 Unemployed at first quarter; unemployed at final quarter (UU)         730805
+6 Unemployed at first quarter; inactive at final quarter (UN)           316244
+7 Inactive at first quarter; in employment at final quarter (NE)        662687
+8 Inactive at first quarter; unemployed at final quarter (NU)           465278
+9 Inactive at first quarter; inactive at final quarter (NN)            7962639
+      n_low     n_upp
+      &lt;dbl&gt;     &lt;dbl&gt;
+1 30823435. 31876103.
+2   220427.   383827.
+3   589415.   803193.
+4   372070.   587750.
+5   612678.   848932.
+6   242379.   390109.
+7   560181.   765193.
+8   368442.   562114.
+9  7634574.  8290704.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a><span class="do">### Weighted population proportions with CIs</span></span>
 <span id="cb12-2"><a href="#cb12-2"></a>ps<span class="ot">&lt;-</span>   dataex3.s <span class="sc">|&gt;</span></span>
@@ -420,19 +418,18 @@ Inactive at first quarter; inactive at final quarter (NN)           19.9  2920</
 <span id="cb12-11"><a href="#cb12-11"></a></span>
 <span id="cb12-12"><a href="#cb12-12"></a>ps</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 10 × 4
-   FLOW                                                       coef `_low` `_upp`
-   &lt;fct&gt;                                                     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
- 1 Entrant to working-age between first and final quarter      0.5    0.4    0.7
- 2 In employment at first quarter; in employment at final q…  72.7   71.8   73.6
- 3 In employment at first quarter; unemployed at final quar…   0.7    0.5    0.9
- 4 In employment at first quarter; inactive at final quarte…   1.6    1.4    1.9
- 5 Unemployed at first quarter; in employment at final quar…   1.1    0.9    1.4
- 6 Unemployed at first quarter; unemployed at final quarter…   1.7    1.4    2  
- 7 Unemployed at first quarter; inactive at final quarter (…   0.7    0.6    0.9
- 8 Inactive at first quarter; in employment at final quarte…   1.5    1.3    1.8
- 9 Inactive at first quarter; unemployed at final quarter (…   1.1    0.9    1.3
-10 Inactive at first quarter; inactive at final quarter (NN)  18.3   17.5   19  </code></pre>
+<pre><code># A tibble: 9 × 4
+  FLOW                                                        coef `_low` `_upp`
+  &lt;fct&gt;                                                      &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+1 In employment at first quarter; in employment at final qu…  73     72.1   73.8
+2 In employment at first quarter; unemployed at final quart…   0.7    0.5    0.9
+3 In employment at first quarter; inactive at final quarter…   1.6    1.4    1.9
+4 Unemployed at first quarter; in employment at final quart…   1.1    0.9    1.4
+5 Unemployed at first quarter; unemployed at final quarter …   1.7    1.4    2  
+6 Unemployed at first quarter; inactive at final quarter (U…   0.7    0.6    0.9
+7 Inactive at first quarter; in employment at final quarter…   1.5    1.3    1.8
+8 Inactive at first quarter; unemployed at final quarter (N…   1.1    0.9    1.3
+9 Inactive at first quarter; inactive at final quarter (NN)   18.5   17.8   19.3</code></pre>
 </div>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
@@ -442,21 +439,20 @@ Inactive at first quarter; inactive at final quarter (NN)           19.9  2920</
 <p>How many people were in employment in both the first and final quarters? What proportion of the working-age population did they represent?</p>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<p>The second line of the table above tells us that there were between 30,747,544 and 31,800,896 people in employment both in June-August and September-December 2024. These represented between 71.8 and 73.6 percent of the working-age population.</p>
+<p>The second line of the table above tells us that there were between 220,427 and 383,827 people in employment both in June-August and September-December 2024. These represented between 0.5 and 0.9 percent of the working-age population.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="method-2-cross-tabulation" class="level2">
-<h2 class="anchored" data-anchor-id="method-2-cross-tabulation">Method 2: Cross-tabulation</h2>
-<p>This time we will be looking at transitions between employment broadly defined and self-employment from wave 1 to wave 2.<br>
-In order to do this, we will create a simplified economic activity variable recording employees (including those on training schemes as well as unpaid family workers) the unemployed, and the economically inactive at waves 1 and 2.</p>
+<section id="method-2-cross-tabulation-of-employment-situation-at-w1-and-w2" class="level2">
+<h2 class="anchored" data-anchor-id="method-2-cross-tabulation-of-employment-situation-at-w1-and-w2">Method 2: cross-tabulation of employment situation at W1 and W2</h2>
+<p>This time we will be looking at transitions between employment broadly defined and self-employment between Wave 1 and Wave 2. In order to do this, we will create a simplified economic activity variable made of employees (including those on training schemes as well as unpaid family workers), the unemployed, and the economically inactive.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>dataex3 <span class="ot">&lt;-</span> dataex3 <span class="sc">|&gt;</span> </span>
 <span id="cb14-2"><a href="#cb14-2"></a>            <span class="fu">mutate</span>(</span>
 <span id="cb14-3"><a href="#cb14-3"></a>            <span class="at">eco1=</span><span class="fu">case_when</span>(</span>
 <span id="cb14-4"><a href="#cb14-4"></a>                     INCAC051<span class="sc">==</span><span class="st">"Employee"</span> <span class="sc">|</span> </span>
-<span id="cb14-5"><a href="#cb14-5"></a>                      INCAC051<span class="sc">==</span><span class="st">"Government emp &amp; training programmes"</span> <span class="sc">|</span> </span>
+<span id="cb14-5"><a href="#cb14-5"></a>                     INCAC051<span class="sc">==</span><span class="st">"Government emp &amp; training programmes"</span> <span class="sc">|</span> </span>
 <span id="cb14-6"><a href="#cb14-6"></a>                     INCAC051<span class="sc">==</span><span class="st">"Unpaid family worker"</span> <span class="sc">~</span> <span class="st">"Employee+"</span>,</span>
 <span id="cb14-7"><a href="#cb14-7"></a>                     INCAC051<span class="sc">==</span><span class="st">"Self-employed"</span> <span class="sc">~</span> <span class="st">"Self-employed"</span>,</span>
 <span id="cb14-8"><a href="#cb14-8"></a>                     INCAC051<span class="sc">==</span><span class="st">"ILO unemployed"</span> <span class="sc">~</span> <span class="st">"Unemployed"</span>,</span>
@@ -473,28 +469,36 @@ In order to do this, we will create a simplified economic activity variable reco
 <span id="cb14-19"><a href="#cb14-19"></a>               <span class="at">eco2=</span><span class="fu">as.factor</span>(eco2)</span>
 <span id="cb14-20"><a href="#cb14-20"></a>                     ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Let’s now get the results by using a cross-tabulation of economic activity at time 1 and time 2. We will rely again on <code>wrkage</code> to limit the analysis to the 16-64.</p>
+<p>Let’s now get the results by creating a cross-tabulation (aka contingency table) of economic activity at Wave 1 and Wave 2. We will rely again on <code>wrkage</code> to limit the analysis to the 16-64.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a>dataex3.s<span class="ot">&lt;-</span> dataex3<span class="sc">|&gt;</span> </span>
-<span id="cb15-2"><a href="#cb15-2"></a>            <span class="fu">as_survey_design</span>(<span class="at">weights=</span>LGWT24)</span>
-<span id="cb15-3"><a href="#cb15-3"></a></span>
-<span id="cb15-4"><a href="#cb15-4"></a>r<span class="ot">&lt;-</span>dataex3.s <span class="sc">|&gt;</span></span>
-<span id="cb15-5"><a href="#cb15-5"></a>          <span class="fu">filter</span>(wrkage<span class="sc">==</span><span class="st">"16-64"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb15-6"><a href="#cb15-6"></a>          <span class="fu">group_by</span>(eco1,eco2) <span class="sc">|&gt;</span></span>
-<span id="cb15-7"><a href="#cb15-7"></a>         <span class="fu">summarise</span>(<span class="fu">round</span>(<span class="dv">100</span><span class="sc">*</span><span class="fu">survey_prop</span>(<span class="at">vartype=</span><span class="st">"ci"</span>),<span class="dv">1</span>))</span>
-<span id="cb15-8"><a href="#cb15-8"></a></span>
-<span id="cb15-9"><a href="#cb15-9"></a><span class="fu">round</span>(<span class="dv">100</span><span class="sc">*</span><span class="fu">prop.table</span>((<span class="fu">svytable</span>(<span class="sc">~</span>eco1<span class="sc">+</span>eco2,dataex3.s<span class="sc">|&gt;</span></span>
-<span id="cb15-10"><a href="#cb15-10"></a>                                <span class="fu">filter</span>(wrkage<span class="sc">==</span><span class="st">"16-64"</span>)</span>
-<span id="cb15-11"><a href="#cb15-11"></a>                                )</span>
-<span id="cb15-12"><a href="#cb15-12"></a>                                ),</span>
-<span id="cb15-13"><a href="#cb15-13"></a>                                <span class="dv">1</span>),</span>
-<span id="cb15-14"><a href="#cb15-14"></a>                                <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a><span class="do">### Declaring the survey design </span></span>
+<span id="cb15-2"><a href="#cb15-2"></a>dataex3.s<span class="ot">&lt;-</span> dataex3<span class="sc">|&gt;</span> </span>
+<span id="cb15-3"><a href="#cb15-3"></a>            <span class="fu">as_survey_design</span>(<span class="at">weights=</span>LGWT24)</span>
+<span id="cb15-4"><a href="#cb15-4"></a></span>
+<span id="cb15-5"><a href="#cb15-5"></a>r<span class="ot">&lt;-</span>dataex3.s <span class="sc">|&gt;</span></span>
+<span id="cb15-6"><a href="#cb15-6"></a>          <span class="fu">filter</span>(wrkage<span class="sc">==</span><span class="st">"16-64"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7"></a>          <span class="fu">group_by</span>(eco1,eco2) <span class="sc">|&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8"></a>          <span class="fu">summarise</span>(</span>
+<span id="cb15-9"><a href="#cb15-9"></a>              <span class="fu">round</span>(<span class="dv">100</span><span class="sc">*</span></span>
+<span id="cb15-10"><a href="#cb15-10"></a>                     <span class="fu">survey_prop</span>(<span class="at">vartype=</span><span class="st">"ci"</span>),</span>
+<span id="cb15-11"><a href="#cb15-11"></a>                     <span class="dv">1</span>)</span>
+<span id="cb15-12"><a href="#cb15-12"></a>                     )</span>
+<span id="cb15-13"><a href="#cb15-13"></a></span>
+<span id="cb15-14"><a href="#cb15-14"></a><span class="do">### Alternative, without confidence intervals</span></span>
+<span id="cb15-15"><a href="#cb15-15"></a></span>
+<span id="cb15-16"><a href="#cb15-16"></a><span class="fu">round</span>(<span class="dv">100</span><span class="sc">*</span><span class="fu">prop.table</span>((<span class="fu">svytable</span>(<span class="sc">~</span>eco1<span class="sc">+</span>eco2,</span>
+<span id="cb15-17"><a href="#cb15-17"></a>                                dataex3.s<span class="sc">|&gt;</span></span>
+<span id="cb15-18"><a href="#cb15-18"></a>                                <span class="fu">filter</span>(wrkage<span class="sc">==</span><span class="st">"16-64"</span>)</span>
+<span id="cb15-19"><a href="#cb15-19"></a>                                )</span>
+<span id="cb15-20"><a href="#cb15-20"></a>                                ),</span>
+<span id="cb15-21"><a href="#cb15-21"></a>                                <span class="dv">1</span>),</span>
+<span id="cb15-22"><a href="#cb15-22"></a>                                <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>               eco2
 eco1            Employee+ Inactive Self-employed Unemployed
   Employee+          96.2      2.1           0.7        1.0
-  Inactive            6.4     87.4           1.1        5.1
-  Self-employed       3.4      2.6          93.5        0.6
+  Inactive            6.2     87.6           1.1        5.1
+  Self-employed       3.4      2.5          93.5        0.6
   Unemployed         29.0     20.7           2.4       47.9</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>r</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -507,18 +511,18 @@ eco1            Employee+ Inactive Self-employed Unemployed
  2 Employee+     Inactive        2.1    1.8    2.5
  3 Employee+     Self-employed   0.7    0.5    0.9
  4 Employee+     Unemployed      1      0.7    1.3
- 5 Inactive      Employee+       6.4    5.5    7.5
- 6 Inactive      Inactive       87.4   85.9   88.8
+ 5 Inactive      Employee+       6.2    5.3    7.3
+ 6 Inactive      Inactive       87.6   86.1   89  
  7 Inactive      Self-employed   1.1    0.7    1.6
- 8 Inactive      Unemployed      5.1    4.2    6.2
+ 8 Inactive      Unemployed      5.1    4.2    6.3
  9 Self-employed Employee+       3.4    2.4    4.7
-10 Self-employed Inactive        2.6    1.7    3.7
-11 Self-employed Self-employed  93.5   91.7   94.8
+10 Self-employed Inactive        2.5    1.7    3.7
+11 Self-employed Self-employed  93.5   91.8   94.9
 12 Self-employed Unemployed      0.6    0.2    1.5
-13 Unemployed    Employee+      29     23.8   34.9
-14 Unemployed    Inactive       20.7   16.6   25.4
+13 Unemployed    Employee+      29     23.7   34.9
+14 Unemployed    Inactive       20.7   16.6   25.5
 15 Unemployed    Self-employed   2.4    1.3    4.6
-16 Unemployed    Unemployed     47.9   42.2   53.7</code></pre>
+16 Unemployed    Unemployed     47.9   42.1   53.6</code></pre>
 </div>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
@@ -541,15 +545,15 @@ eco1            Employee+ Inactive Self-employed Unemployed
 </div>
 </div>
 </section>
-<section id="method-3-employment-situation-at-w1-and-w2" class="level2">
-<h2 class="anchored" data-anchor-id="method-3-employment-situation-at-w1-and-w2">Method 3: Employment situation at W1 and W2</h2>
+<section id="extra-activity-counting-people-who-found-a-new-job" class="level2">
+<h2 class="anchored" data-anchor-id="extra-activity-counting-people-who-found-a-new-job">Extra activity: counting people who found a new job</h2>
 <p>Here we examine the situation of respondents at the first and second quarters and create a variable identifying a transition of interest - whether a new job was started between Quarter 1 and Quarter 2.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a>dataex3 <span class="ot">&lt;-</span></span>
 <span id="cb19-2"><a href="#cb19-2"></a>dataex3 <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">NewJob=</span></span>
 <span id="cb19-3"><a href="#cb19-3"></a>                  <span class="fu">ifelse</span>(ILODEFR2<span class="sc">==</span><span class="st">"In employment"</span> <span class="sc">&amp;</span> </span>
 <span id="cb19-4"><a href="#cb19-4"></a>                         EMPLEN2<span class="sc">==</span><span class="st">"Less than 3 months"</span> </span>
-<span id="cb19-5"><a href="#cb19-5"></a>                         <span class="sc">&amp;</span> AGE2<span class="sc">&gt;</span><span class="dv">15</span> <span class="sc">&amp;</span> AGE2<span class="sc">&lt;</span><span class="dv">65</span>,</span>
+<span id="cb19-5"><a href="#cb19-5"></a>                         <span class="sc">&amp;</span> AGE1<span class="sc">&gt;</span><span class="dv">15</span> <span class="sc">&amp;</span> AGE1<span class="sc">&lt;</span><span class="dv">65</span>,</span>
 <span id="cb19-6"><a href="#cb19-6"></a>                         <span class="st">"New job at Q2"</span>, </span>
 <span id="cb19-7"><a href="#cb19-7"></a>                         <span class="st">"Anything else"</span>),</span>
 <span id="cb19-8"><a href="#cb19-8"></a>                  <span class="at">NewJob=</span><span class="fu">as.factor</span>(NewJob)</span>
@@ -565,8 +569,8 @@ eco1            Employee+ Inactive Self-employed Unemployed
 <pre><code># A tibble: 2 × 4
   NewJob               n     n_low     n_upp
   &lt;fct&gt;            &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 Anything else 41559641 41029914. 42089368.
-2 New job at Q2  1450345  1288353.  1612337.</code></pre>
+1 Anything else 41519979 40991045. 42048913.
+2 New job at Q2  1445784  1283914.  1607654.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a><span class="do">### And their proportion </span></span>
 <span id="cb21-2"><a href="#cb21-2"></a>  dataex3.s <span class="sc">|&gt;</span> </span>
@@ -578,8 +582,8 @@ eco1            Employee+ Inactive Self-employed Unemployed
 # Groups:   SEX [2]
   SEX    NewJob         coef `_low` `_upp`
   &lt;fct&gt;  &lt;fct&gt;         &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
-1 Male   Anything else  96.7   96.2   97.3
-2 Male   New job at Q2   3.3    2.7    3.8
+1 Male   Anything else  96.8   96.2   97.3
+2 Male   New job at Q2   3.2    2.7    3.8
 3 Female Anything else  96.5   96     97  
 4 Female New job at Q2   3.5    3      4  </code></pre>
 </div>

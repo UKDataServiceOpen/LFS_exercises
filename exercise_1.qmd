@@ -1,30 +1,30 @@
 # Estimates of temporary employment
 
-In this exercise, we will recreate an ONS labour market estimate published online in the table [EMP07 Temporary Employees](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/temporaryemployeesemp07). Currently, this table is updated four times a year in February, May, August and November using the Quarterly Labour Force Survey (QLFS).
+In this exercise, we will estimate the number of people in  temporary employment as published by the ONS  in the table [EMP07 Temporary Employees](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/temporaryemployeesemp07). Currently, this table is updated four times a year in February, May, August and November using the Quarterly Labour Force Survey (QLFS).
 
 Learning outcomes:
 
 -   To become more familiar with quarterly LFS datasets.
--   To become familiar with weighted population counts and their confidence interval
 -   To understand how some ONS estimates are produced
+-   To become familiar with weighted population counts and their confidence interval
 
-## Data
+##  Get the data
 
 The data used in this exercise relates to an estimate published by the ONS for October-December 2024.
-
 To follow the exercise, you need to access the relevant dataset from the UK Data Service: [SN 9349: Quarterly Labour Force Survey, October - December, 2024](https://beta.ukdataservice.ac.uk/datacatalogue/studies/study?id=9349).
-
-## Get set-up
 
 We suggest that you create a folder named `LFS_exercises` as the working directory for this exercise -- where syntax files and other materials will be stored. After downloading the data, save it in an easily accessible location within `LFS_exercises`, such as a subfolder named `Data`.
 
-First let's load the packages that we are going to need.
+##  R Set up 
+
+Let's load the packages that we are going to need.
 
 ```{r prep}
 library(haven)  ### Functions to open Stata or SPSS datasets
 library(dplyr)  ### Easier data manipulation 
 library(survey) ### Survey data analysis functions
 library(srvyr)  ### Easier  manipulation of survey data
+library(labelled)  ### Managing variable and value labels
 ```
 
 Set the working directory using `setwd ("LFS_exercises").`
@@ -47,18 +47,6 @@ ncol(lfs_od24) # Number of columns
 nrow(lfs_od24) # Number of rows (observations)
 ```
 
-<!-- ::: panel-tabset -->
-<!-- ## Revision question -->
-
-<!-- 1.  How many variables are there? -->
-<!-- 2.  How many cases are there? -->
-
-<!-- ## Answers -->
-
-<!-- 1.  There are `{r} ncol(lfs_od24)` variables in the dataset. -->
-<!-- 2.  There are `{r} prettyNum(nrow(lfs_od24), big.mark=",")` cases -->
-<!-- ::: -->
-
 As there are many variables in the dataset, let's create a copy with just those  we will use to simplify some of the computations. 
 
 ```{r dataex1}
@@ -74,25 +62,25 @@ dataex1 <- lfs_od24 |>
 Let's have a look at the  data.
 
 ```{r head}
-glimpse(dataex1) # Sparse description
-str(dataex1)     # ... And a more detailed one
+# glimpse(dataex1) # Sparse description
+# str(dataex1)     # ... And a more detailed one
 # View(dataex1)    # For an spreadsheet view
 ```
 
 ## Examine the variables
 
 Let's examine some of the variables we are going to work with in more detail.
-
+<!-- 
 ```{r summ}
-labelled::var_label(dataex1$FTPT)
-labelled::val_labels(lfs_od24$FTPT)
+var_label(dataex1$FTPT)
+val_labels(lfs_od24$FTPT)
+
 table(
   as_factor(
     dataex1$FTPT
     )
 )
 
-# dataex1 |> skimr::skim()
 # labelled::look_for(dataex1, details="basic")
 # lapply(dataex1[c(-2,-1)], function(x) table(x)) ### Frequency tables of all categorical variables
 # lapply(dataex1, function(x) labelled::var_label(x))
@@ -112,15 +100,10 @@ table(
 1.  `INECAC05` records `{r} labelled::var_label(dataex1$INECAC05)`
 
 2.  Most of the missing cases are due to the variables not being applicable to all respondents. For example, the variable `FTPT` applies only to individuals aged 16 and over who are in employment. Similarly, `JBPT01`only applies to respondents who indicated that their job was not permanent in some way (i.e. where *JOBTYP = 2*).
-:::
+::: -->
 
-## Getting weighted frequencies
 
-To get correct estimates of population values, we need to use the weighting variable - `PWT24`.
-
-We will use `as_survey_design()`, an R function from the `survey` and `srvyr` packages, to create a weighted version of our data.
-
-Let's first examine the variable `JOBTYP`, which indicates whether respondents work in a temporary job or not. 
+Let's begin with  `JOBTYP`, which indicates whether respondents work in a temporary job or not. 
 
 ```{r freqs}
 t<-table(
@@ -149,7 +132,9 @@ tm<-table(Freq=dataex1$JobTmp)
 tm
 ```
 
-Let's create a version of the data with the weights applied, which we will use in the rest of the analysis.
+## Getting weighted frequencies
+
+To get correct estimates of the number of people in temporary employment in the population, we need to  the weighting variable - `PWT24`. We will use `as_survey_design()`, an R function from the `survey` and `srvyr` packages, to create a weighted version of our data.
 
 ```{r svydes}
 dataex1.s<-dataex1|> 
@@ -208,13 +193,13 @@ tci
 ::: panel-tabset
 ## Questions
 
-1.  Do the frequencies change noticeably when the weight is applied?
+1.  Why do frequencies change noticeably when the weight is applied?
 
 2.  Using the code we used to create `JobTmp` above as guide, create a variable to indicate those working part time and examine their weighted and unweighted frequencies. You are going to need this variable later.
 
 ## Answers
 
-1.  Yes, the frequencies change quite a lot once we apply the weights — they become much higher. This is because the weights in the Labour Force Survey (LFS) are designed to sum to known UK population totals. That makes it easier to estimate overall population numbers.
+1.  Frequencies change quite a lot once we apply the weights — they become much higher. This is because the weights in the Labour Force Survey (LFS) are designed to sum to known UK population totals. That makes it easier to estimate overall population numbers.
 
     The LFS weights also account for the survey’s sample design: individuals who had a lower chance of being selected are given higher weights to correct for that. They also help adjust for different levels of non-response across subgroups in the population, which means the results are more likely to reflect the population accurately.
 
@@ -257,8 +242,7 @@ t2
 :::
 
 
-
-## Splitting by working time status and sex
+## Additional exercise: Splitting by working time status and sex
 
 We will now create a table to examine full-time and part-time employees by job tenure.
 
