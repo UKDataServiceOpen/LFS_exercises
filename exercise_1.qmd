@@ -1,6 +1,6 @@
 # Estimates of temporary employment
 
-In this exercise, we will estimate the number of people in  temporary employment as published by the ONS  in the table [EMP07 Temporary Employees](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/temporaryemployeesemp07). Currently, this table is updated four times a year in February, May, August and November using the Quarterly Labour Force Survey (QLFS).
+In this exercise, we will estimate the number of people in  temporary employment following the ONS  methodology  published in the table [EMP07 Temporary Employees](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/temporaryemployeesemp07). Currently, this table is updated four times a year in February, May, August and November using the Quarterly Labour Force Survey (QLFS).
 
 Learning outcomes:
 
@@ -70,21 +70,13 @@ Let's have a look at the  data.
 ## Examine the variables
 
 Let's examine some of the variables we are going to work with in more detail.
-<!-- 
+
 ```{r summ}
 var_label(dataex1$FTPT)
 val_labels(lfs_od24$FTPT)
 
-table(
-  as_factor(
-    dataex1$FTPT
-    )
-)
-
-# labelled::look_for(dataex1, details="basic")
+lapply(dataex1, function(x) labelled::var_label(x))
 # lapply(dataex1[c(-2,-1)], function(x) table(x)) ### Frequency tables of all categorical variables
-# lapply(dataex1, function(x) labelled::var_label(x))
-
 ```
 
 
@@ -100,7 +92,7 @@ table(
 1.  `INECAC05` records `{r} labelled::var_label(dataex1$INECAC05)`
 
 2.  Most of the missing cases are due to the variables not being applicable to all respondents. For example, the variable `FTPT` applies only to individuals aged 16 and over who are in employment. Similarly, `JBPT01`only applies to respondents who indicated that their job was not permanent in some way (i.e. where *JOBTYP = 2*).
-::: -->
+:::
 
 
 Let's begin with  `JOBTYP`, which indicates whether respondents work in a temporary job or not. 
@@ -140,8 +132,6 @@ To get correct estimates of the number of people in temporary employment in the 
 dataex1.s<-dataex1|> 
          as_survey_design(weights=PWT24)
 ```
-
-<!-- Note: In the code above, we removed observations with missing weight values. These cases should not be taken into account when calculating population estimates – and if we don't remove them, R will return an error message. -->
 
 ... And  compute the weighted frequencies of `JobTmp`.
 
@@ -195,7 +185,7 @@ tci
 
 1.  Why do frequencies change noticeably when the weight is applied?
 
-2.  Using the code we used to create `JobTmp` above as guide, create a variable to indicate those working part time and examine their weighted and unweighted frequencies. You are going to need this variable later.
+2.  Using the code we used to create `JobTmp` above as guide, create a variable to indicate those working part time and examine their weighted and unweighted frequencies. You will to need this variable later for the extra exercise.
 
 ## Answers
 
@@ -272,54 +262,6 @@ t5<-svytable(~PartTime+JobTmp+droplevels(as_factor(SEX)),dataex1.s)
 t5 
 
 
-# crosstab_ci_3way <- function(design, row, col, by, level = 0.95) {
-# 
-#   d <- design
-#   # d$variables$.r <- droplevels(d$variables[[row]])
-#   # d$variables$.c <- droplevels(d$variables[[col]])
-#   # d$variables$.b <- droplevels(d$variables[[by]])
-#   d$variables$.r <- as_factor(d$variables[[row]])
-#   d$variables$.c <- as_factor(d$variables[[col]])
-#   d$variables$.b <- as_factor(d$variables[[by]])
-# 
-#   if (!is.factor(d$variables$.r) ||
-#       !is.factor(d$variables$.c) ||
-#       !is.factor(d$variables$.b))
-#     stop("All three variables must already be factors.")
-# 
-#   lv <- levels(d$variables$.r)
-#   k  <- length(lv)
-# 
-#   if (k < 2) stop("Row variable '", row, "' has fewer than 2 levels.")
-# 
-#   b <- as.data.frame(svyby(~ .r, ~ .c + .b, d, svymean, na.rm = TRUE))
-# 
-#   # Match columns by name — robust to level names with spaces/punctuation
-#   est_idx <- match(paste0(".r", lv),  names(b))
-#   se_idx  <- match(paste0("se..r", lv), names(b))
-# 
-#   if (anyNA(est_idx) || anyNA(se_idx))
-#     stop("Could not locate svyby estimate/SE columns. Columns are: ",
-#          paste(names(b), collapse = ", "))
-# 
-#   z <- qt(1 - (1 - level) / 2, degf(d))
-# 
-#   split(b, b$.b) |>
-#     lapply(function(sub) {
-#       p  <- as.matrix(sub[, est_idx])
-#       se <- as.matrix(sub[, se_idx])
-#       lo <- pmax(0,   (p - z * se) * 100)
-#       hi <- pmin(100, (p + z * se) * 100)
-# 
-#       m <- matrix(sprintf("%.1f-%.1f", lo, hi),
-#                   nrow = nrow(p),
-#                   dimnames = list(as.character(sub$.c), lv))
-# 
-#       data.frame(outcome = lv, t(m), check.names = FALSE)
-#     })
-# }
-# 
-# crosstab_ci_3way(dataex1.s,"JobTmp","PartTime","SEX")
 
 ```
 
@@ -362,4 +304,3 @@ table(dataex1$JobTmp,dataex1$PartTime,dataex1$SEX)
 The number of (unweighted) valid cases for this analysis is only `{r} prettyNum(xtabs(~JobTmp+PartTime+SEX,dataex1)[4],big.mark = ",")`
 :::
 
-Note: You can check if your results match those in the [ONS EMP07 dataset](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/temporaryemployeesemp07).

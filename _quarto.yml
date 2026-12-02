@@ -5,7 +5,7 @@ project:
    - index.qmd
    - exercise_1.qmd
   # - exercise_1_Stata.qmd
-   - exercise_1_spss.qmd
+  # - exercise_1_spss.qmd
    - exercise_2.qmd
    #- exercise_2_Stata.qmd
    - exercise_3.qmd
@@ -42,7 +42,7 @@ website:
     #    - href: exercise_2_Stata.qmd
    #       text: Stata
 
-      - section: "**3. Labour Market Flows**"
+      - section: "**3. Labour market flows**"
         contents:
         - href: exercise_3.qmd
           text: R

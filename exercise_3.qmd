@@ -3,7 +3,6 @@
 
 This exercise presents  different methods for examining labour market flows - ie the transitions between one kind of involvement in paid work (for example, full-time employment) to another one (for example, economic inactivity) using longitudinal data from the Labour Force Survey - in this case the 2 Quarter LFS. 
 
-<!-- Some of the estimates used in this exercise  relate to figures published by ONS on the 'Labour market flows NSA' sheet in [Table X02.](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourforcesurveyflowsestimatesx02) NSA stands for 'non seasonally adjusted', as we will be  examining flows that took place between two quarters (as opposed to seasonally adjusted yearly averages).   -->
 
 Learning outcomes:
 

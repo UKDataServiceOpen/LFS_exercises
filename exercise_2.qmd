@@ -96,7 +96,7 @@ The code below recreates the ONS results showing the distribution of income for 
 
 It does it in two stages:
   
-  1. First, we create a variable to flag the ONS' definition of full-time employees.    We can check the it [in its publication.](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/grossweeklyearningsoffulltimeemployeesearn04). Looking at the notes under the Table EARN04, we learn that ONS earnings figures are only computed for  respondents' main job, and also that *those earnings more than £100 per hour* are excluded. 
+  1. First, we create a variable to flag the ONS' definition of full-time employees.    We can check  it [in its publication.](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/grossweeklyearningsoffulltimeemployeesearn04). Looking at the notes under the Table EARN04, we learn that ONS earnings figures are only computed for  respondents' main job, and also that *those earnings more than £100 per hour* are excluded. 
 
 A reminder of definitions:
   
